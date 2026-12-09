@@ -1,0 +1,28 @@
+[project]
+name = "worker-pose-estimation"
+version = "0.1.0"
+description = "Industrial worker pose estimation and posture screening"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "numpy",
+    "opencv-python",
+    "pandas",
+    "pyyaml",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "jupyterlab", "ipykernel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = [".phase0-tools"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

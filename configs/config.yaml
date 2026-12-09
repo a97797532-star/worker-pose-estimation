@@ -1,0 +1,34 @@
+# 모든 상대경로의 기준은 저장소 루트다.
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  splits_dir: data/splits
+  external_dir: data/external
+  seed: 42
+  split: {train: 0.70, validation: 0.15, test: 0.15}
+
+model:
+  name: yolo11n-pose
+  weights: null
+  device: cpu
+  input_size_hw: [640, 640] # 초기 후보
+  detection_confidence: null
+  keypoint_confidence: null
+
+timeseries:
+  enabled: false
+  ema_alpha: null
+  window_seconds: null
+
+posture:
+  trunk_tilt_degrees: null
+  upper_arm_elevation_degrees: null
+  elbow_height_margin_px: null
+  hold_seconds: null
+
+camera:
+  input_type: stream
+  stream_url: null
+
+output:
+  directory: outputs
