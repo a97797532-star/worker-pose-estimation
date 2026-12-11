@@ -38,3 +38,21 @@ uv run python -m src.preprocessing.check_review data/processed/expanded100/revie
 ```
 
 사진과 개별 좌표는 로컬에 보관한다. 이 저장소에서는 집계와 검수 절차를 공유한다. 원본은 [AI-Hub 원 구축 데이터](https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=71439)와 [업사이클링 데이터](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=71945)의 이용 절차에 따라 확보한다.
+
+### 팀원이 최종 검수본 이어서 수정하기
+
+원본 JPG와 이용 조건에 맞게 전달받은 최종 검수 JSON을 준비한다. 아래 예시에서는 각 묶음의 JSON을 `data/processed/<묶음>/reviewed.json`에 놓았다. 다운로드한 파일도 첫 번째 인자에 경로를 직접 지정할 수 있다. 두 번째 인자는 원본 JPG를 하위 폴더에 포함하는 디렉터리다. 원본과 좌표 파일은 Git 추적 대상에서 제외한다.
+
+```powershell
+uv sync --locked
+uv run python -m src.preprocessing.open_editor data/processed/matched60/reviewed.json data/raw/upcycling
+uv run python -m src.preprocessing.open_editor data/processed/expanded100/reviewed.json data/raw/upcycling
+```
+
+원하는 묶음의 명령을 실행하면 기본 브라우저에 에디터가 열린다. 사진은 ID와 SHA-256으로 대조한다. 받은 검수본에 저장된 작업자, 관절 17개, 박스, 상태, 메모에서 시작하며 모델 가중치나 별도 서버는 필요 없다. 재검수 화면에서 비교할 기준은 받은 검수본이다.
+
+1. 관절을 끌어 옮기거나 관절 이름을 선택하고 사진을 눌러 누락된 점을 추가한다. 박스는 ‘박스 다시 그리기’로 수정한다.
+2. ‘검수 완료’ 또는 ‘판단 보류’를 선택한다. 같은 브라우저에서는 해당 검수본의 진행 상황을 자동 복원한다.
+3. ‘검수본 JSON 저장’으로 수정 결과를 새 파일에 내려받는다. 다른 팀원은 해당 JSON으로 같은 명령을 실행해 이어서 작업할 수 있다.
+
+생성된 HTML은 `outputs/team_review/`에 저장되며 로컬 이미지 경로와 개별 좌표를 포함한다. 사진 폴더를 옮겼다면 명령을 다시 실행한다. `--no-open`을 붙이면 브라우저를 열지 않고 HTML 경로만 출력한다.

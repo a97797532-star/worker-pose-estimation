@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작업자 관절 재검수</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;font:15px/1.5 "Malgun Gothic",sans-serif;color:#19322e}main{max-width:1460px;margin:auto;padding:20px}header,nav,.tools,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px;margin:0}h2{font-size:17px;margin:4px 0}p{margin:7px 0}button,select,input,textarea{font:inherit}button,select{border:1px solid #adc1bc;background:white;border-radius:6px;padding:6px 10px;color:#163b34}button{cursor:pointer}button:disabled{opacity:.48;cursor:default}.primary{background:#125f50;color:white}nav{margin:15px 0}article,aside{background:white;padding:14px;border-radius:10px;min-width:0}section{display:grid;grid-template-columns:minmax(0,3fr) minmax(285px,1fr);gap:14px}svg{display:block;width:100%;height:clamp(360px,63vh,760px);background:#172721;touch-action:none;user-select:none;margin:10px 0}.tools{font-size:14px}small{color:#4d6761}aside label{display:block;margin-top:12px;font-weight:bold}aside select,textarea{width:100%;margin:4px 0}textarea{resize:vertical;border:1px solid #adc1bc;border-radius:5px;padding:6px}#fileId{overflow-wrap:anywhere}#statusLine{font-weight:bold}#alert{color:#98400a}.actions{margin-top:12px}.drag{cursor:grab}svg text{pointer-events:none}details{margin:12px 0}@media(max-width:800px){section{grid-template-columns:1fr}main{padding:10px}}
+</style>
+<main><header><h1>작업자 관절 재검수</h1><div class="tools"><button id="download">검수본 JSON 저장</button><button id="upload">저장본 불러오기</button><input id="pick" type="file" accept=".json" hidden></div></header>
+<nav><button id="prev">이전</button><select id="jump" aria-label="사진 선택"></select><button id="next">다음</button><span id="progress"></span></nav>
+<section><article><h2 id="fileId"></h2><div class="tools"><button id="zoom"></button><label><input id="base" type="checkbox"> 받은 검수본 겹쳐 보기</label><label><input id="numbers" type="checkbox"> 관절 번호</label></div>
+<svg id="scene" xmlns="http://www.w3.org/2000/svg" aria-label="원본 사진과 수정 가능한 관절"></svg>
+<small>초록색은 현재 편집본, 분홍색은 선택 관절입니다. 받은 검수본을 켜면 수정 전 관절과 박스가 주황색으로 표시됩니다. 좌우는 작업자 기준입니다.</small>
+</article><aside><div id="statusLine"></div><small id="flags"></small>
+
+<label for="joint">수정할 관절</label><select id="joint"></select>
+<p>점을 끌어 옮기거나, 위에서 관절을 고른 뒤 사진의 정확한 위치를 누르세요.</p>
+<div class="tools"><button id="missing">선택 관절 결측 처리</button><button id="box">박스 다시 그리기</button><button id="undo">실행 취소</button></div>
+<label for="note">검수 메모</label><textarea id="note" rows="2"></textarea>
+<div class="actions"><button class="primary" id="approve">검수 완료</button><button id="hold">판단 보류</button></div>
+<p id="alert" role="status"></p><details><summary>검수 및 저장 방법</summary><p>대상과 관절 위치가 맞으면 바로 검수 완료를 누릅니다. 틀린 점은 수정한 뒤 완료하고, 위치 판단이 어려운 장면은 보류합니다. 박스는 좌상단부터 반대 모서리까지 끌어 그립니다.</p><p>현재 브라우저에 자동 저장합니다. 다른 PC나 브라우저에서 이어갈 때는 JSON 파일을 저장해 불러오세요. 저장본에는 미검수 초안도 포함되며 각 사진의 상태로 구별됩니다.</p></details>
+</aside></section></main><script type="application/json" id="review-data">__REVIEW_DATA__</script><script src="editor.js"></script></html>
